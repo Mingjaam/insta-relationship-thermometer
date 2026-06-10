@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120b0a">
+    <title>내 인스타 인간관계 온도계 | Relation Temp</title>
+    <meta name="description" content="댓글, DM, 멘션을 온도로 바꿔 내 관계의 거리를 보여줍니다.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="서비스 헤더">
+        <a class="brand-mark" href="#start" aria-label="Relation Temp 홈">
+          <span class="brand-dot"></span>
+          <span>Relation Temp</span>
+        </a>
+        <nav class="top-actions" aria-label="빠른 이동">
+          <a href="#report">리포트</a>
+          <a href="#pricing">가격</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero" id="start">
+          <div class="hero-copy">
+            <span class="eyebrow">친밀도 온도 측정</span>
+            <h1>내 인스타 인간관계 온도계</h1>
+            <p>차가운 관계와 뜨거운 관계를 한 화면에서 보는 인스타 관계 체온계.</p>
+            <form class="analysis-form" id="analysisForm">
+              <label for="handleInput">Instagram ID</label>
+              <div class="input-row">
+                <span>@</span>
+                <input id="handleInput" name="handle" type="text" inputmode="text" autocomplete="off" placeholder="your.id" minlength="2" required>
+                <button type="submit">분석 시작</button>
+              </div>
+            </form>
+            <div class="quick-stats" aria-label="분석 범위">
+              <span>댓글</span>
+              <span>DM</span>
+              <span>멘션</span>
+              <span>인사이트</span>
+            </div>
+          </div>
+
+          <div class="visual-stage" aria-label="분석 시각화">
+            <div class="device-frame">
+              <canvas id="analysisCanvas" width="520" height="520"></canvas>
+              <div class="metric-tile">
+                <span>관계 온도</span>
+                <strong>42.7도</strong>
+              </div>
+              <div class="feed-strip">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="analysis-panel" id="analysisPanel" aria-live="polite">
+          <div class="analysis-head">
+            <span class="eyebrow">LIVE ANALYSIS</span>
+            <h2 id="analysisTitle">계정 신호를 읽는 중</h2>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-bar"><span id="progressBar"></span></div>
+            <strong id="progressText">0%</strong>
+          </div>
+          <div class="scan-grid" id="scanGrid">
+            <div>프로필 공개 신호 확인</div>
+            <div>최근 게시물 반응 정렬</div>
+            <div>댓글 어조 분류</div>
+            <div>DM/멘션 교차 신호 계산</div>
+            <div>관계 패턴 모델링</div>
+            <div>리포트 카드 생성</div>
+          </div>
+        </section>
+
+        <section class="report-section" id="report">
+          <div class="report-summary">
+            <span class="eyebrow">RESULT</span>
+            <h2 id="reportTitle">뜨거운 사람보다 오래 따뜻한 사람이 많아요</h2>
+            <p id="reportBody">짧게 폭발하는 관계보다 꾸준하게 반응을 남기는 사람이 중심에 있습니다. 관계의 온도가 급격하지 않고 안정적으로 유지되는 타입입니다.</p>
+            <div class="tag-row">
+              <span>꾸준한 온기</span>
+              <span>찐친 후보</span>
+              <span>어색한 거리</span>
+              <span>회복 가능성</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            
+            <article class="result-card">
+              <span>찐친 온도</span>
+              <h3>68도 이상 계정</h3>
+              <p>말을 많이 하지 않아도 돌아오는 빈도가 높은 관계입니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>미지근한 관계</span>
+              <h3>33도 전후 계정</h3>
+              <p>서로 알고 있지만 대화가 깊어지지는 않는 거리입니다.</p>
+            </article>
+
+            <article class="result-card">
+              <span>차가운 관계</span>
+              <h3>10도 이하 계정</h3>
+              <p>최근 신호가 거의 없어 자연스럽게 멀어진 관계입니다.</p>
+            </article>
+          </div>
+
+          <div class="signal-board">
+            <h3>분석에 반영된 신호</h3>
+            <ul>
+              <li>대화 지속성이 높은 계정 분리</li>
+              <li>반응 간격을 온도 변화로 환산</li>
+              <li>멘션된 관계를 가까운 원으로 배치</li>
+              <li>일회성 반응은 낮은 가중치 적용</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pricing-panel" id="pricing">
+          <div>
+            <span class="eyebrow">UNLOCK</span>
+            <h2>전체 리포트 열기</h2>
+            <p>무료 결과는 핵심만 보여주고, 유료 리포트에서 후보, 근거, 변화, 공유 카드까지 확장합니다.</p>
+          </div>
+          <div class="price-card">
+            <span>오늘의 리포트</span>
+            <strong>단건 3,900원</strong>
+            <button id="copyButton" type="button">결과 문구 복사</button>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script>window.SERVICE_CONFIG = {"title":"내 인스타 인간관계 온도계","brand":"Relation Temp","label":"친밀도 온도 측정","subtitle":"댓글, DM, 멘션을 온도로 바꿔 내 관계의 거리를 보여줍니다.","hook":"차가운 관계와 뜨거운 관계를 한 화면에서 보는 인스타 관계 체온계.","motif":"thermo","primaryMetric":"관계 온도","primaryValue":"42.7","scoreUnit":"도","resultTitle":"뜨거운 사람보다 오래 따뜻한 사람이 많아요","resultBody":"짧게 폭발하는 관계보다 꾸준하게 반응을 남기는 사람이 중심에 있습니다. 관계의 온도가 급격하지 않고 안정적으로 유지되는 타입입니다.","tags":["꾸준한 온기","찐친 후보","어색한 거리","회복 가능성"],"signals":["대화 지속성이 높은 계정 분리","반응 간격을 온도 변화로 환산","멘션된 관계를 가까운 원으로 배치","일회성 반응은 낮은 가중치 적용"],"cards":[["찐친 온도","68도 이상 계정","말을 많이 하지 않아도 돌아오는 빈도가 높은 관계입니다."],["미지근한 관계","33도 전후 계정","서로 알고 있지만 대화가 깊어지지는 않는 거리입니다."],["차가운 관계","10도 이하 계정","최근 신호가 거의 없어 자연스럽게 멀어진 관계입니다."]]};</script>
+    <script src="./script.js"></script>
+  </body>
+</html>
